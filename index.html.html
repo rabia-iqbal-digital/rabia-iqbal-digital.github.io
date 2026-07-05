@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabia Iqbal — Digital Marketer, AI Automation Specialist, Nutrition & Data Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E1B2B;
+    --navy-panel:#132234;
+    --gold:#C6A24C;
+    --gold-soft:rgba(198,162,76,0.55);
+    --cream:#EDE8DA;
+    --cream-dim:#A9AFB8;
+    --line:rgba(255,255,255,0.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--cream);
+    font-family:'EB Garamond', serif;
+    font-size:1.08rem;
+    line-height:1.7;
+  }
+  h1,h2,h3{font-family:'Cormorant Garamond', serif;font-weight:600;color:var(--cream);}
+  a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;}
+  a:hover{border-color:var(--gold-soft);}
+  .wrap{max-width:860px;margin:0 auto;padding:0 28px;}
+
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(14,27,43,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;}
+  nav .brand{font-family:'Cinzel',serif;font-weight:500;font-size:0.85rem;letter-spacing:0.14em;color:var(--cream);}
+  nav ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap;}
+  nav a{color:var(--cream-dim);font-size:0.84rem;font-family:'EB Garamond',serif;border:none;}
+  nav a:hover{color:var(--gold);}
+
+  header.hero{padding:120px 0 90px;}
+  .eyebrow{
+    font-family:'Cinzel',serif;
+    font-size:0.68rem;
+    letter-spacing:0.22em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:24px;
+    display:block;
+  }
+  h1.name{font-size:clamp(2.3rem,5.5vw,3.6rem);line-height:1.1;margin-bottom:14px;max-width:18ch;}
+  .titles{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);margin-bottom:8px;}
+  .subtitle{font-size:0.92rem;color:var(--cream-dim);letter-spacing:0.03em;margin-bottom:32px;}
+  .role-line{font-size:1.15rem;color:var(--cream-dim);max-width:58ch;margin-bottom:34px;}
+  .hero-meta{display:flex;flex-direction:column;gap:9px;font-size:0.92rem;color:var(--cream-dim);margin-bottom:8px;}
+  .hero-meta span::before{content:"✓  ";color:var(--gold);}
+  .hero-loc{margin-top:18px;font-size:0.88rem;color:var(--cream-dim);}
+
+  .console{
+    margin-top:56px;
+    border-left:2px solid var(--gold-soft);
+    padding-left:26px;
+  }
+  .console-bar{
+    font-family:'Cinzel',serif;font-size:0.66rem;letter-spacing:0.14em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:16px;
+  }
+  .console-body{font-size:1rem;color:var(--cream);}
+  .console-body .prompt{color:var(--cream);margin-bottom:14px;font-style:italic;}
+  .console-body .out{color:var(--cream-dim);white-space:pre-wrap;font-size:0.94rem;line-height:1.8;}
+
+  section{padding:80px 0;border-top:1px solid var(--line);}
+  .section-label{
+    font-family:'Cinzel',serif;
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+    display:block;
+  }
+  section h2{font-size:1.85rem;margin-bottom:40px;max-width:28ch;}
+
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;}
+  .about-grid p{color:var(--cream-dim);margin-bottom:18px;}
+  .skills-list{list-style:none;}
+  .skills-list li{
+    padding:14px 0;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;font-size:0.94rem;
+  }
+  .skills-list li span:first-child{color:var(--cream);}
+  .skills-list li span:last-child{color:var(--cream-dim);font-size:0.86rem;text-align:right;}
+
+  .cert-list{list-style:none;}
+  .cert-list li{
+    display:grid;grid-template-columns:150px 1fr;gap:20px;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .cert-list .tag{font-family:'Cinzel',serif;font-size:0.62rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;padding-top:3px;}
+  .cert-list h3{font-size:1.05rem;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:3px;}
+  .cert-list p{font-size:0.88rem;color:var(--cream-dim);}
+  .cert-group-label{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-dim);margin:32px 0 4px;}
+  .cert-group-label:first-child{margin-top:0;}
+
+  .case{
+    padding:34px 0;border-bottom:1px solid var(--line);
+  }
+  .case:first-child{padding-top:0;}
+  .case-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+  .case-head h3{font-size:1.35rem;}
+  .case-sub{font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px;}
+  .case-status{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);}
+  .case p{color:var(--cream-dim);margin-bottom:14px;}
+  .case ul{margin:0 0 14px 22px;color:var(--cream-dim);font-size:0.95rem;}
+  .case ul li{margin-bottom:6px;}
+  .case-tags{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--cream-dim);margin-top:16px;}
+  .case-tags span:not(:last-child)::after{content:"   /   ";color:var(--gold-soft);}
+  .footnote{color:var(--cream-dim);font-size:0.9rem;font-style:italic;margin-top:8px;}
+
+  .research-list{list-style:none;}
+  .research-list li{
+    display:grid;grid-template-columns:130px 1fr;gap:20px;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .research-list .rtype{font-family:'Cinzel',serif;font-size:0.62rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;padding-top:4px;}
+  .research-list h3{font-size:1.05rem;margin-bottom:4px;}
+  .research-list p{color:var(--cream-dim);font-size:0.9rem;}
+
+  .contact-box{padding-top:8px;}
+  .contact-box h2{font-size:1.85rem;margin-bottom:14px;}
+  .contact-box p{color:var(--cream-dim);max-width:50ch;margin-bottom:32px;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:30px;}
+  .contact-links a{color:var(--gold);font-size:0.92rem;border-bottom:1px solid var(--gold-soft);padding-bottom:3px;}
+
+  footer{padding:36px 0;font-size:0.76rem;color:var(--cream-dim);border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  @media (max-width:700px){
+    .about-grid{grid-template-columns:1fr;}
+    .cert-list li, .research-list li{grid-template-columns:1fr;gap:4px;}
+    nav ul{gap:16px;}
+    nav a{font-size:0.76rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">RABIA IQBAL</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#client-work">Client Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Portfolio · 2026</span>
+    <h1 class="name">Rabia Iqbal</h1>
+    <p class="titles">Digital Marketer · AI Automation Specialist · Nutrition &amp; Data Researcher</p>
+    <p class="subtitle">SEO · Analytics · AI Agents · Content Strategy · Evidence Based Research</p>
+    <p class="role-line">Building AI powered marketing systems, SEO strategies, analytics driven insights, and evidence based healthcare solutions.</p>
+
+    <div class="hero-meta">
+      <span>MS Human Nutrition &amp; Dietetics</span>
+      <span>AI Fluency Certified (Anthropic)</span>
+      <span>Claude 101 Certified (Anthropic)</span>
+      <span>Digital Marketing, SEO &amp; Analytics</span>
+      <span>SPSS, Excel, SQL &amp; Python</span>
+    </div>
+    <p class="hero-loc">📍 Lahore, Pakistan &nbsp; · &nbsp; Open to Remote Opportunities</p>
+
+    <div class="console">
+      <div class="console-bar">Sample AI Agent Workflow for Glowstiq</div>
+      <div class="console-body">
+        <div class="prompt">"Act as an AI growth strategist. Build a 4 week content and engagement plan for a wellness brand targeting women 25 to 40, using competitor research to inform tone and posting cadence."</div>
+        <div class="out">→ Four content pillars mapped to audience pain points and search intent
+→ Weekly cadence: three posts and two stories, rotated by pillar
+→ Competitor benchmarking across five accounts for hook style, posting time, and engagement patterns
+→ Output structured for direct handoff to a content calendar</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <span class="section-label">About</span>
+    <h2>Where marketing, AI automation &amp; research meet</h2>
+    <div class="about-grid">
+      <div>
+        <p>I am a Digital Marketer, AI Automation Specialist, and Nutrition &amp; Data Researcher with a background in Human Nutrition &amp; Dietetics. My work combines SEO, content strategy, social media growth, AI agent development, workflow automation, analytics, and evidence based research to create solutions that improve visibility, engagement, decision making, and business growth.</p>
+        <p>I design AI powered assistants and prompt engineered workflows using Google Gemini, ChatGPT, and Claude for content creation, lead generation, marketing automation, research support, and nutrition guidance. Alongside AI automation, I use SEO and analytics tools including Ahrefs, SEMrush, Google Search Console, MozBar, SEOquake, SPSS, Excel, SQL, Python, and business intelligence concepts to support informed decisions.</p>
+        <p>My advantage is combining healthcare expertise, research methodology, analytics, digital marketing, and AI automation to build practical solutions for real business and health challenges.</p>
+      </div>
+      <ul class="skills-list">
+        <li><span>AI &amp; Automation</span><span>Gemini · ChatGPT · Claude</span></li>
+        <li><span>Prompt Engineering</span><span>Workflow Design · Knowledge Bases</span></li>
+        <li><span>Digital Marketing &amp; SEO</span><span>Ahrefs · SEMrush · GSC · MozBar</span></li>
+        <li><span>Analytics &amp; Data</span><span>SPSS · Excel · SQL · Python</span></li>
+        <li><span>Nutrition &amp; Research</span><span>MS HND · Literature Review</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="client-work">
+  <div class="wrap">
+    <span class="section-label">Client Work</span>
+    <h2>Real engagements, real deliverables</h2>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>PCOS Nutrition Program &amp; AI Assistant</h3>
+        <span class="case-status">Client Project</span>
+      </div>
+      <div class="case-sub">Client: Ayesha · Healthcare &amp; AI Project</div>
+      <p>Designed and delivered a comprehensive, evidence based PCOS nutrition program alongside a custom AI assistant providing ongoing support, education, and dietary guidance.</p>
+      <ul>
+        <li>Detailed, professional PCOS nutrition guide</li>
+        <li>Complete meal plans and dietary recommendations</li>
+        <li>Lifestyle modification guidelines, supplement and hydration guidance</li>
+        <li>Educational resources and behavior change strategies</li>
+        <li>Custom AI assistant for continuous support</li>
+      </ul>
+      <div class="case-tags"><span>Nutrition Planning</span><span>Client Education</span><span>Prompt Engineering</span><span>AI Assistant Development</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>Glowstiq.com</h3>
+        <span class="case-status">Ongoing Collaboration</span>
+      </div>
+      <div class="case-sub">AI Growth Agent &amp; SEO Strategy · Digital Marketing Collaboration</div>
+      <p>Supporting content growth, SEO initiatives, competitor analysis, AI driven content planning, and audience engagement strategy.</p>
+      <ul>
+        <li>AI growth agent for content planning and engagement</li>
+        <li>Content pillar framework and content calendar development</li>
+        <li>Competitor research and benchmarking</li>
+        <li>SEO audit and recommendations using Ahrefs, SEMrush, Google Search Console, and MozBar</li>
+        <li>Keyword research and search intent analysis</li>
+      </ul>
+      <div class="case-tags"><span>SEO</span><span>Content Strategy</span><span>Growth Marketing</span><span>AI Automation</span><span>Competitor Analysis</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="section-label">Independent Projects</span>
+    <h2>AI agents built to a client standard</h2>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>NutriAI Assistant</h3>
+        <span class="case-status">AI Nutrition Assistant</span>
+      </div>
+      <p>A Google Gemini powered nutrition assistant built on a custom knowledge base sourced from trusted nutrition organizations and scientific literature.</p>
+      <ul>
+        <li>Custom Gemini Gem with a curated knowledge base</li>
+        <li>Evidence based recommendation framework</li>
+        <li>Covers sports nutrition, PCOS, and general dietary guidance</li>
+      </ul>
+      <div class="case-tags"><span>Gemini</span><span>Prompt Engineering</span><span>Nutrition Research</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>AI Content Agent</h3>
+        <span class="case-status">Content Automation System</span>
+      </div>
+      <p>An AI powered content creation workflow designed to streamline content production and repurposing across multiple platforms.</p>
+      <ul>
+        <li>LinkedIn content workflow and social media repurposing system</li>
+        <li>Reusable prompt library for content generation</li>
+      </ul>
+      <div class="case-tags"><span>Automation</span><span>Content Strategy</span><span>Prompt Engineering</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>AI Lead Generation Agent</h3>
+        <span class="case-status">Business Research &amp; Lead Intelligence</span>
+      </div>
+      <p>An AI powered assistant that automates prospect research, lead qualification, and business intelligence gathering.</p>
+      <ul>
+        <li>Lead research and qualification workflow</li>
+        <li>Prospect intelligence system and outreach preparation templates</li>
+      </ul>
+      <div class="case-tags"><span>Automation</span><span>Lead Generation</span><span>Research</span></div>
+    </div>
+
+    <p class="footnote">Currently building: Customer Support Agent, an AI system for handling FAQs and customer inquiries, and Healthcare Analytics Dashboard, an interactive Power BI project for healthcare data visualization. Both in progress, not yet complete.</p>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <span class="section-label">Certifications</span>
+    <h2>Training &amp; credentials</h2>
+
+    <div class="cert-group-label">Anthropic</div>
+    <ul class="cert-list">
+      <li>
+        <div class="tag">Anthropic</div>
+        <div>
+          <h3>Claude 101</h3>
+          <p>Core Claude usage, prompt design, and AI assisted workflows.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Anthropic</div>
+        <div>
+          <h3>AI Fluency: Framework &amp; Foundations</h3>
+          <p>Applied AI literacy, critical evaluation, and responsible AI usage.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cert-group-label">Claude Marketers Training</div>
+    <ul class="cert-list">
+      <li>
+        <div class="tag">Training</div>
+        <div>
+          <h3>Fundamentals Track</h3>
+          <p>13 lessons on AI powered marketing with Claude Cowork and Claude Code. Third party training program, claudemarketers.com.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Training</div>
+        <div>
+          <h3>Design Track</h3>
+          <p>6 lessons on AI powered marketing design workflows. Third party training program, claudemarketers.com.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cert-group-label">AI &amp; Marketing</div>
+    <ul class="cert-list">
+      <li>
+        <div class="tag">AI</div>
+        <div>
+          <h3>ACT AI Program</h3>
+          <p>Hands on AI implementation, workflow automation, content creation, and research support.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">AI</div>
+        <div>
+          <h3>Google Gemini Gems</h3>
+          <p>Custom AI agent building with Gemini.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Marketing</div>
+        <div>
+          <h3>NAVTTC Digital Marketing Training</h3>
+          <p>SEO, social media marketing, content strategy, keyword research, audience analysis.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Marketing</div>
+        <div>
+          <h3>Digital Marketing Fundamentals</h3>
+          <p>Core strategy, campaigns, and analytics.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cert-group-label">Analytics &amp; Data</div>
+    <ul class="cert-list">
+      <li>
+        <div class="tag">Data</div>
+        <div>
+          <h3>SPSS Statistical Analysis</h3>
+          <p>Academic and research experience: descriptive statistics, hypothesis testing, ANOVA.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Data</div>
+        <div>
+          <h3>Microsoft Excel</h3>
+          <p>Data cleaning, formulas, reporting.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Beginner</div>
+        <div>
+          <h3>Analytics &amp; Business Intelligence, DigiSkills</h3>
+          <p>AI assisted learning track. Beginner level, no applied projects yet.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cert-group-label">Programming</div>
+    <ul class="cert-list">
+      <li>
+        <div class="tag">Applied</div>
+        <div>
+          <h3>SQL</h3>
+          <p>Applied learning alongside digital marketing and analytics tooling.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tag">Beginner</div>
+        <div>
+          <h3>Python, DigiSkills</h3>
+          <p>AI assisted learning track. Beginner level, no applied projects yet.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="cert-group-label">Design</div>
+    <ul class="cert-list">
+      <li>
+        <div class="tag">Design</div>
+        <div>
+          <h3>Canva Design</h3>
+          <p>Hands on experience with visual content and presentation design.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <span class="section-label">Research &amp; Academic Work</span>
+    <h2>What sets this apart from a marketing only background</h2>
+    <ul class="research-list">
+      <li>
+        <div class="rtype">Review Paper</div>
+        <div>
+          <h3>Exercise-Associated Muscle Cramps (EAMC)</h3>
+          <p>A comprehensive literature review examining mechanisms, risk factors, prevention strategies, and management approaches for EAMC in athletic populations.</p>
+        </div>
+      </li>
+      <li>
+        <div class="rtype">Coursework</div>
+        <div>
+          <h3>Sports Nutrition Research &amp; Coursework</h3>
+          <p>Applied sports nutrition principles to athlete fueling, recovery strategies, hydration planning, carbohydrate periodization, and performance optimization.</p>
+        </div>
+      </li>
+      <li>
+        <div class="rtype">Applied</div>
+        <div>
+          <h3>PCOS Nutrition Plans</h3>
+          <p>Developed evidence based nutrition plans focused on insulin resistance management, symptom reduction, sustainable weight management, and lifestyle modification for women with PCOS.</p>
+        </div>
+      </li>
+      <li>
+        <div class="rtype">Data Analysis</div>
+        <div>
+          <h3>SPSS Data Analysis Project</h3>
+          <p>Applied descriptive statistics, reliability analysis, normality testing, t tests, ANOVA, and interpretation of research findings using SPSS.</p>
+        </div>
+      </li>
+      <li>
+        <div class="rtype">Clinical</div>
+        <div>
+          <h3>Medical Nutrition Therapy Reports</h3>
+          <p>Prepared evidence based clinical nutrition assessments and intervention plans for medical nutrition therapy case studies.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-box">
+    <span class="section-label">Contact</span>
+    <h2>Let's work together</h2>
+    <p>Open to opportunities in digital marketing, SEO, AI automation, content strategy, analytics and business intelligence, healthcare AI, and research or data projects.</p>
+    <div class="contact-links">
+      <a href="mailto:rabiaiqbaldigital@gmail.com">rabiaiqbaldigital@gmail.com</a>
+      <a href="https://www.linkedin.com/in/rabia-iqbal-digital" target="_blank" rel="noopener">linkedin.com/in/rabia-iqbal-digital</a>
+      <a href="https://github.com/rabia-iqbal-digital" target="_blank" rel="noopener">github.com/rabia-iqbal-digital</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Rabia Iqbal · Digital Marketer, AI Automation Specialist, Nutrition &amp; Data Researcher</span>
+    <span>Last updated July 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
